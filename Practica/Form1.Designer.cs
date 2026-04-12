@@ -33,21 +33,24 @@
             pictureBox1 = new PictureBox();
             tableLayoutPanel1 = new TableLayoutPanel();
             label1 = new Label();
-            listBox1 = new ListBox();
+            lstClientes = new ListBox();
             label2 = new Label();
-            listBox2 = new ListBox();
+            lstRefrescos = new ListBox();
             label3 = new Label();
-            dataGridView1 = new DataGridView();
-            button1 = new Button();
-            button2 = new Button();
-            button3 = new Button();
-            button4 = new Button();
-            button5 = new Button();
-            button6 = new Button();
+            dgvInventario = new DataGridView();
+            btnAgregarCola = new Button();
+            btnPushPila = new Button();
+            btnNuevo = new Button();
+            btnAtenderCola = new Button();
+            btnPopPila = new Button();
+            btnEliminar = new Button();
+            txtLog = new TextBox();
+            Column1 = new DataGridViewTextBoxColumn();
+            Column2 = new DataGridViewTextBoxColumn();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             tableLayoutPanel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvInventario).BeginInit();
             SuspendLayout();
             // 
             // panel1
@@ -77,18 +80,19 @@
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30.48452F));
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 36.1372833F));
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3781967F));
-            tableLayoutPanel1.Controls.Add(listBox1, 0, 1);
+            tableLayoutPanel1.Controls.Add(lstClientes, 0, 1);
             tableLayoutPanel1.Controls.Add(label2, 1, 0);
-            tableLayoutPanel1.Controls.Add(listBox2, 1, 1);
+            tableLayoutPanel1.Controls.Add(lstRefrescos, 1, 1);
             tableLayoutPanel1.Controls.Add(label3, 2, 0);
-            tableLayoutPanel1.Controls.Add(dataGridView1, 2, 1);
+            tableLayoutPanel1.Controls.Add(dgvInventario, 2, 1);
             tableLayoutPanel1.Controls.Add(label1, 0, 0);
-            tableLayoutPanel1.Controls.Add(button1, 0, 2);
-            tableLayoutPanel1.Controls.Add(button2, 1, 2);
-            tableLayoutPanel1.Controls.Add(button3, 2, 2);
-            tableLayoutPanel1.Controls.Add(button4, 0, 3);
-            tableLayoutPanel1.Controls.Add(button5, 1, 3);
-            tableLayoutPanel1.Controls.Add(button6, 2, 3);
+            tableLayoutPanel1.Controls.Add(btnAgregarCola, 0, 2);
+            tableLayoutPanel1.Controls.Add(btnPushPila, 1, 2);
+            tableLayoutPanel1.Controls.Add(btnNuevo, 2, 2);
+            tableLayoutPanel1.Controls.Add(btnAtenderCola, 0, 3);
+            tableLayoutPanel1.Controls.Add(btnPopPila, 1, 3);
+            tableLayoutPanel1.Controls.Add(btnEliminar, 2, 3);
+            tableLayoutPanel1.Controls.Add(txtLog, 0, 4);
             tableLayoutPanel1.Dock = DockStyle.Fill;
             tableLayoutPanel1.Location = new Point(0, 75);
             tableLayoutPanel1.Name = "tableLayoutPanel1";
@@ -111,15 +115,15 @@
             label1.Text = "Fila Clientes";
             label1.Click += label1_Click;
             // 
-            // listBox1
+            // lstClientes
             // 
-            listBox1.Dock = DockStyle.Fill;
-            listBox1.FormattingEnabled = true;
-            listBox1.Location = new Point(3, 53);
-            listBox1.Name = "listBox1";
-            listBox1.Size = new Size(296, 247);
-            listBox1.TabIndex = 0;
-            listBox1.SelectedIndexChanged += listBox1_SelectedIndexChanged;
+            lstClientes.Dock = DockStyle.Fill;
+            lstClientes.FormattingEnabled = true;
+            lstClientes.Location = new Point(3, 53);
+            lstClientes.Name = "lstClientes";
+            lstClientes.Size = new Size(296, 247);
+            lstClientes.TabIndex = 0;
+            lstClientes.SelectedIndexChanged += listBox1_SelectedIndexChanged;
             // 
             // label2
             // 
@@ -130,14 +134,14 @@
             label2.TabIndex = 4;
             label2.Text = "Estante de productos";
             // 
-            // listBox2
+            // lstRefrescos
             // 
-            listBox2.Dock = DockStyle.Fill;
-            listBox2.FormattingEnabled = true;
-            listBox2.Location = new Point(305, 53);
-            listBox2.Name = "listBox2";
-            listBox2.Size = new Size(352, 247);
-            listBox2.TabIndex = 1;
+            lstRefrescos.Dock = DockStyle.Fill;
+            lstRefrescos.FormattingEnabled = true;
+            lstRefrescos.Location = new Point(305, 53);
+            lstRefrescos.Name = "lstRefrescos";
+            lstRefrescos.Size = new Size(352, 247);
+            lstRefrescos.TabIndex = 1;
             // 
             // label3
             // 
@@ -148,87 +152,112 @@
             label3.TabIndex = 5;
             label3.Text = "Inventario general";
             // 
-            // dataGridView1
+            // dgvInventario
             // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Dock = DockStyle.Fill;
-            dataGridView1.Location = new Point(663, 53);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(326, 247);
-            dataGridView1.TabIndex = 2;
+            dgvInventario.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvInventario.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvInventario.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2 });
+            dgvInventario.Dock = DockStyle.Fill;
+            dgvInventario.Location = new Point(663, 53);
+            dgvInventario.Name = "dgvInventario";
+            dgvInventario.RowHeadersWidth = 51;
+            dgvInventario.Size = new Size(326, 247);
+            dgvInventario.TabIndex = 2;
             // 
-            // button1
+            // btnAgregarCola
             // 
-            button1.BackColor = Color.Yellow;
-            button1.Dock = DockStyle.Fill;
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.Location = new Point(3, 306);
-            button1.Name = "button1";
-            button1.Size = new Size(296, 54);
-            button1.TabIndex = 6;
-            button1.Text = "Llegada cliente";
-            button1.UseVisualStyleBackColor = false;
+            btnAgregarCola.BackColor = Color.Yellow;
+            btnAgregarCola.Dock = DockStyle.Fill;
+            btnAgregarCola.FlatStyle = FlatStyle.Flat;
+            btnAgregarCola.Location = new Point(3, 306);
+            btnAgregarCola.Name = "btnAgregarCola";
+            btnAgregarCola.Size = new Size(296, 54);
+            btnAgregarCola.TabIndex = 6;
+            btnAgregarCola.Text = "Llegada cliente";
+            btnAgregarCola.UseVisualStyleBackColor = false;
             // 
-            // button2
+            // btnPushPila
             // 
-            button2.BackColor = Color.Yellow;
-            button2.Dock = DockStyle.Fill;
-            button2.FlatStyle = FlatStyle.Flat;
-            button2.Location = new Point(305, 306);
-            button2.Name = "button2";
-            button2.Size = new Size(352, 54);
-            button2.TabIndex = 7;
-            button2.Text = "Surtir estante";
-            button2.UseVisualStyleBackColor = false;
+            btnPushPila.BackColor = Color.Yellow;
+            btnPushPila.Dock = DockStyle.Fill;
+            btnPushPila.FlatStyle = FlatStyle.Flat;
+            btnPushPila.Location = new Point(305, 306);
+            btnPushPila.Name = "btnPushPila";
+            btnPushPila.Size = new Size(352, 54);
+            btnPushPila.TabIndex = 7;
+            btnPushPila.Text = "Surtir estante";
+            btnPushPila.UseVisualStyleBackColor = false;
             // 
-            // button3
+            // btnNuevo
             // 
-            button3.BackColor = Color.Yellow;
-            button3.Dock = DockStyle.Fill;
-            button3.FlatStyle = FlatStyle.Flat;
-            button3.Location = new Point(663, 306);
-            button3.Name = "button3";
-            button3.Size = new Size(326, 54);
-            button3.TabIndex = 8;
-            button3.Text = "Nuevo producto";
-            button3.UseVisualStyleBackColor = false;
+            btnNuevo.BackColor = Color.Yellow;
+            btnNuevo.Dock = DockStyle.Fill;
+            btnNuevo.FlatStyle = FlatStyle.Flat;
+            btnNuevo.Location = new Point(663, 306);
+            btnNuevo.Name = "btnNuevo";
+            btnNuevo.Size = new Size(326, 54);
+            btnNuevo.TabIndex = 8;
+            btnNuevo.Text = "Nuevo producto";
+            btnNuevo.UseVisualStyleBackColor = false;
             // 
-            // button4
+            // btnAtenderCola
             // 
-            button4.BackColor = Color.Yellow;
-            button4.Dock = DockStyle.Fill;
-            button4.FlatStyle = FlatStyle.Flat;
-            button4.Location = new Point(3, 366);
-            button4.Name = "button4";
-            button4.Size = new Size(296, 54);
-            button4.TabIndex = 9;
-            button4.Text = "Atender cliente";
-            button4.UseVisualStyleBackColor = false;
+            btnAtenderCola.BackColor = Color.Yellow;
+            btnAtenderCola.Dock = DockStyle.Fill;
+            btnAtenderCola.FlatStyle = FlatStyle.Flat;
+            btnAtenderCola.Location = new Point(3, 366);
+            btnAtenderCola.Name = "btnAtenderCola";
+            btnAtenderCola.Size = new Size(296, 54);
+            btnAtenderCola.TabIndex = 9;
+            btnAtenderCola.Text = "Atender cliente";
+            btnAtenderCola.UseVisualStyleBackColor = false;
             // 
-            // button5
+            // btnPopPila
             // 
-            button5.BackColor = Color.Yellow;
-            button5.Dock = DockStyle.Fill;
-            button5.FlatStyle = FlatStyle.Flat;
-            button5.Location = new Point(305, 366);
-            button5.Name = "button5";
-            button5.Size = new Size(352, 54);
-            button5.TabIndex = 10;
-            button5.Text = "Vender producto";
-            button5.UseVisualStyleBackColor = false;
+            btnPopPila.BackColor = Color.Yellow;
+            btnPopPila.Dock = DockStyle.Fill;
+            btnPopPila.FlatStyle = FlatStyle.Flat;
+            btnPopPila.Location = new Point(305, 366);
+            btnPopPila.Name = "btnPopPila";
+            btnPopPila.Size = new Size(352, 54);
+            btnPopPila.TabIndex = 10;
+            btnPopPila.Text = "Vender producto";
+            btnPopPila.UseVisualStyleBackColor = false;
             // 
-            // button6
+            // btnEliminar
             // 
-            button6.BackColor = Color.Yellow;
-            button6.Dock = DockStyle.Fill;
-            button6.FlatStyle = FlatStyle.Flat;
-            button6.Location = new Point(663, 366);
-            button6.Name = "button6";
-            button6.Size = new Size(326, 54);
-            button6.TabIndex = 11;
-            button6.Text = "Eliminar inventario";
-            button6.UseVisualStyleBackColor = false;
+            btnEliminar.BackColor = Color.Yellow;
+            btnEliminar.Dock = DockStyle.Fill;
+            btnEliminar.FlatStyle = FlatStyle.Flat;
+            btnEliminar.Location = new Point(663, 366);
+            btnEliminar.Name = "btnEliminar";
+            btnEliminar.Size = new Size(326, 54);
+            btnEliminar.TabIndex = 11;
+            btnEliminar.Text = "Eliminar inventario";
+            btnEliminar.UseVisualStyleBackColor = false;
+            // 
+            // txtLog
+            // 
+            tableLayoutPanel1.SetColumnSpan(txtLog, 3);
+            txtLog.Dock = DockStyle.Fill;
+            txtLog.Location = new Point(3, 426);
+            txtLog.Multiline = true;
+            txtLog.Name = "txtLog";
+            txtLog.ScrollBars = ScrollBars.Vertical;
+            txtLog.Size = new Size(986, 82);
+            txtLog.TabIndex = 12;
+            // 
+            // Column1
+            // 
+            Column1.HeaderText = "ID";
+            Column1.MinimumWidth = 6;
+            Column1.Name = "Column1";
+            // 
+            // Column2
+            // 
+            Column2.HeaderText = "Producto";
+            Column2.MinimumWidth = 6;
+            Column2.Name = "Column2";
             // 
             // Form1
             // 
@@ -243,7 +272,7 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             tableLayoutPanel1.ResumeLayout(false);
             tableLayoutPanel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvInventario).EndInit();
             ResumeLayout(false);
         }
 
@@ -252,17 +281,20 @@
         private Panel panel1;
         private PictureBox pictureBox1;
         private TableLayoutPanel tableLayoutPanel1;
-        private ListBox listBox1;
-        private ListBox listBox2;
-        private DataGridView dataGridView1;
+        private ListBox lstClientes;
+        private ListBox lstRefrescos;
+        private DataGridView dgvInventario;
         private Label label1;
         private Label label2;
         private Label label3;
-        private Button button1;
-        private Button button2;
-        private Button button3;
-        private Button button4;
-        private Button button5;
-        private Button button6;
+        private Button btnAgregarCola;
+        private Button btnPushPila;
+        private Button btnNuevo;
+        private Button btnAtenderCola;
+        private Button btnPopPila;
+        private Button btnEliminar;
+        private TextBox txtLog;
+        private DataGridViewTextBoxColumn Column1;
+        private DataGridViewTextBoxColumn Column2;
     }
 }
